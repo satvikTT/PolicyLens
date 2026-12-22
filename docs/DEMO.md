@@ -10,7 +10,7 @@ Run the prefilled question about reporting cyber incidents to CERT-In. BM25 plac
 
 Click **Password rules**. Select **Hybrid** and point to the individual chunk ranks from TF-IDF, BM25 and LSA. An em dash means that the passage was absent from that method's fusion pool. Switch to **Benchmarks** and show the development and test tabs.
 
-> BM25 ranked first on development MRR. I kept all four methods so the comparison can be reproduced. On the 32 answerable test prompts, BM25 found a labeled page in the first five for 31. Across the multipart subset it found every required page for two of four.
+> BM25 ranked first on development MRR. All four methods remain available for comparison. On the 32 answerable test prompts, BM25 found a labeled page in the first five for 31. Across the multipart subset it found every required page for two of four.
 
 ## 1:00–1:35 · Demonstrate isolation
 
@@ -22,20 +22,10 @@ Open **Safeguards** and click **Run checks**. The four checks cover access bound
 
 > Three of four unsupported prompts still produced search results. In this system a high rank means relevant wording. The user needs to check whether the text answers the question.
 
-## Interview notes
+## How to interpret the results
 
 **Why did the hybrid score lower?** Reciprocal rank fusion gives credit to agreement across rankings. An irrelevant passage can benefit when two weaker rankers agree. BM25 won nine paired test comparisons against Hybrid, tied 22 and lost one. The ranks alone cannot prove why a method made each error.
 
-**How was leakage limited?** The existing questions stayed in development. IDs and exact question strings cannot overlap across splits. The test set shares the documents with development. The experiment measures new questions about known documents. All test prompts were drafted with AI assistance.
+**How were the splits separated?** The existing questions stayed in development. IDs and exact question strings cannot overlap across splits. The test set shares the documents with development. The experiment measures new questions about known documents. All test prompts were drafted with AI assistance.
 
 **What did the safeguards actually prove?** The included fixtures passed the specific tests. Role-filtered indexes also exclude restricted text from vocabulary construction. Local demo roles have no identity provider, and pattern matching has limited coverage.
-
-## Résumé wording
-
-> Built a local search engine for five cybersecurity and privacy publications covering 242 PDF pages. Benchmarked BM25, TF-IDF, LSA and reciprocal rank fusion on 120 AI-assisted questions. BM25 achieved 0.830 MRR@10 and retrieved a relevant page in the top five for 31 of 32 answerable test questions.
-
-> Implemented role-filtered indexing, pattern-based PII masking, suspicious-document quarantine and a tamper-evident audit log. Added 35 automated tests and a FastAPI dashboard with page-level citations.
-
-## Repository preparation
-
-The private ZIP includes PDFs for reproducibility. Git ignore rules exclude those PDFs, virtual environments, runtime keys, audit logs and generated pickle files. Keep this archive outside any public repository. The [source guide](../data/README.md) identifies the original downloads. Before public distribution, confirm redistribution terms for included text and select a license for the original code. The Inter font retains its license. No Git remote or publication is required to use the app.

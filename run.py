@@ -30,6 +30,16 @@ if __name__ == "__main__":
     )
     args.add_argument("--no-browser", action="store_true")
     opts = args.parse_args()
+
+    # Both launchers use this entry point. Complete setup before starting
+    # the browser timer, since the first download can take over a minute.
+    from restore_sources import restore
+
+    print(
+        "Checking local sources. Missing PDFs will download from the publishers.",
+        flush=True,
+    )
+    restore()
     print(
         "Loading the local search index. The first start may take a minute.", flush=True
     )

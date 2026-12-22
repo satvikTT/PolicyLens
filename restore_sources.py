@@ -16,6 +16,7 @@ def restore():
             if dest.is_file():
                 content = dest.read_bytes()
             else:
+                print(f"Downloading {dest.name} ...", flush=True)
                 req = Request(
                     d["source"], headers={"User-Agent": "Mozilla/5.0 PolicyLens/1.0"}
                 )
@@ -23,7 +24,8 @@ def restore():
                     content = response.read(15 * 1024 * 1024)
             if sha256(content).hexdigest() != d["sha256"]:
                 raise ValueError(
-                    "Wrong edition or changed download. Use the original PDF from the private release."
+                    "This file does not match the catalog. See data/README.md "
+                    "for the required edition."
                 )
             if not dest.exists():
                 dest.parent.mkdir(exist_ok=True)
@@ -32,6 +34,7 @@ def restore():
             print("Verified", dest.name)
         except (ValueError, OSError) as e:
             print(dest.name, str(e))
+            print(f"Required source: {d['source']}")
             failed.append(doc)
     if failed:
         raise SystemExit("Missing matching editions for " + ", ".join(failed))

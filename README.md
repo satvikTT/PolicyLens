@@ -1,16 +1,40 @@
 # PolicyLens
 
-Search security and privacy publications, compare four retrieval methods, and trace every result to a PDF page. PolicyLens runs locally on a CPU and displays the underlying text. The search path uses no generative model or external API.
+**Search five security and privacy publications and verify each result on its original PDF page.** PolicyLens ranks passages locally using BM25, TF-IDF, latent semantic analysis and reciprocal rank fusion. It runs on a CPU without an API key.
 
-![PolicyLens showing ranked evidence, the library, benchmarks and safeguards](docs/demo.gif)
+[Two-minute demo](docs/DEMO.md) · [Experiment report](REPORT.md) · [Benchmark data](experiments/results.csv) · [Sources and labels](data/README.md)
 
-## Run the private release on Windows
+![PolicyLens showing ranked evidence, the document library, benchmarks and safeguards](docs/demo.gif)
 
-Extract the entire ZIP to a new folder, such as `C:\Projects\PolicyLens-1.0`. Keep the original notebook project separate. Install 64-bit Python 3.12 if needed. **Double-click START.cmd**. The launcher creates its own `.venv`, installs the pinned dependencies on first use, builds the index and opens [localhost](http://127.0.0.1:8765). Allow time for PDF extraction. Keep the console open and stop with Ctrl+C.
+## What the experiment found
 
-The first installation needs internet access. All five PDF editions, the benchmark, the UI and its font are included. Subsequent launches can search offline. Publisher links open external websites. No keys, vector database, annotation session or GPU are required.
+Across 242 PDF pages and 699 passages, BM25 ranked a labeled page in the **top five for 31 of 32 answerable test questions**. Its MRR@10 was **0.830**. It also returned results on three of four unsupported prompts. Those false matches are why the interface shows the evidence and its source.
 
-**DEMO.cmd** starts a separate local instance on port 8766 with simulated access levels. Only synthetic documents use the extra roles. See the [two-minute walkthrough](docs/DEMO.md).
+The benchmark contains 120 questions. All 36 test prompts were AI-authored and await independent human validation. [See the method comparison](#benchmark) for uncertainty estimates and separate metrics for page coverage.
+
+## Run locally
+
+Clone the repository or extract the GitHub ZIP. Use 64-bit Python 3.12. The first launch needs internet access to install dependencies and fetch missing public PDFs from their publishers. PolicyLens checks each file against its recorded SHA-256 digest. Later searches can run offline.
+
+### Windows
+
+Double-click **START.cmd** in the project folder. The launcher creates a virtual environment and opens [PolicyLens](http://127.0.0.1:8765) once indexing finishes. Keep the terminal open. Stop with Ctrl+C.
+
+### Linux and macOS
+
+From the project folder, run the following commands.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python run.py
+```
+
+### Try it
+
+- **Search** for "How much time does CERT-In allow to report cyber incidents?" and open the first result. BM25 should retrieve PDF page 2 of the CERT-In Directions. Compare the selected passage with its surrounding text.
+- Open **Benchmarks** to compare four methods and export the scores. Select Development or Held-out test to change the question set.
+- Use **Safeguards** to run four checks with synthetic records. To try simulated roles, open **DEMO.cmd** on Windows or run `.venv/bin/python run.py --demo --port 8766` on Linux or macOS.
 
 ## What the system does
 
@@ -65,18 +89,17 @@ Run **Safeguards → Run checks** to exercise the actual controls on synthetic i
 | Verify file fingerprints and quarantine suspicious instructions before indexing | LLM01 prompt injection, LLM04 data and model poisoning | Protect · PR.DS-01 |
 | Authenticated event chain with a separate local head | Investigation support across risks | Protect · PR.PS-04, Detect · DE.AE-03 |
 
-Use the app on the local computer with the shipped corpus. The standard launcher enforces public access on the server. The demo role selector simulates a user identity. Anyone who can read the local files can inspect the original PDFs and demo fixtures. The regex filters have false positives and false negatives. Masking changes displayed text and leaves originals intact. The audit chain detects many edits, but control of the host, key and head enables replacement. It records roles, time, action, keyed query fingerprints and references. Repeated queries have linkable tags. Each write rechecks the chain, so long-lived deployments would require a different logging backend. Avoid private queries or confidential documents.
+Use the app on the local computer with the cataloged documents. The standard launcher enforces public access on the server. The demo role selector simulates a user identity. Anyone who can read the local files can inspect the original PDFs and demo fixtures. The regex filters have false positives and false negatives. Masking changes displayed text and leaves originals intact. The audit chain detects many edits, but control of the host, key and head enables replacement. It records roles, time, action, keyed query fingerprints and references. Repeated queries have linkable tags. Each write rechecks the chain, so long-lived deployments would require a different logging backend. Avoid private queries or confidential documents.
 
-## Reproduce from source
+## Run the tests and reproduce the benchmark
 
-For a source-only checkout use Windows Command Prompt in the repository root. The restore command checks existing files and fetches only missing public editions. If a publisher replaces a PDF, use the matching copy from the private ZIP.
+The test suite covers ranking, access filters, audit integrity, first-run setup and the published scores. For a fresh setup, use Windows Command Prompt in the repository root. If START.cmd already created the environment, skip the first line.
 
 ```bat
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .venv\Scripts\python.exe restore_sources.py
 .venv\Scripts\python.exe -m pytest -q
-.venv\Scripts\python.exe run.py
 ```
 
 On Linux or macOS use `python3.12 -m venv .venv` and `.venv/bin/python` in place of the Windows interpreter. Launch with `--no-browser` if preferred. Use `--port 8877` to select another port.
@@ -96,7 +119,7 @@ On Linux or macOS use `python3.12 -m venv .venv` and `.venv/bin/python` in place
 |---|---|
 | `app/`, `server.py`, `run.py` | Local browser client, optional Streamlit client, FastAPI routes and launcher |
 | `src/` | Corpus, search engines, service, safeguards and metrics |
-| `data/` | Source catalog, private release PDFs and synthetic fixtures |
+| `data/` | Source catalog and synthetic fixtures. Downloaded PDFs stay local. |
 | `eval/` | Versioned development and test questions with label provenance |
 | `experiments/` | Aggregate scores, per-query rankings, ablations, confidence intervals and source fingerprints |
 | `tests/` | Retrieval, metric, API, provenance and control tests |
@@ -107,8 +130,8 @@ On Linux or macOS use `python3.12 -m venv .venv` and `.venv/bin/python` in place
 - **Python unavailable** — Check `py -3.12 --version`. Install the 64-bit Python 3.12 launcher if needed.
 - **Package installation failed** — Check connectivity and rerun START.cmd. A successful install leaves a lock marker inside the project environment.
 - **Page did not open** — Wait for the server startup message, then open the address printed in the console. Close any previous copy using the same port.
-- **Source mismatch** — Restore the exact PDF from the release. Avoid changing its fingerprint to make a different edition pass.
-- **Audit integrity error** — Stop the process and preserve its runtime directory for investigation. Restore a known-good complete directory if available. Start from a separate clean extraction for a new demonstration.
+- **Source mismatch** — Check the [required filenames and editions](data/README.md). If automatic retrieval fails, place the matching PDF in `data/raw/` and run `restore_sources.py` with the project Python. An edition change requires a new page-label check.
+- **Audit integrity error** — Stop the process and preserve its runtime directory for investigation. Restore a known-good complete directory if available. Start from a separate clean checkout for a new demonstration.
 
 ## Scope and distribution
 
