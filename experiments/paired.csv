@@ -1,0 +1,7 @@
+split,first,second,delta,lo,hi,wins,ties,losses
+dev,BM25,TF-IDF,0.0665,0.002,0.1338,15,51,10
+dev,BM25,LSA,0.2457,0.1495,0.3419,38,30,8
+dev,BM25,Hybrid,0.0682,-0.0013,0.1397,15,52,9
+test,BM25,TF-IDF,0.0646,-0.0146,0.1479,8,21,3
+test,BM25,LSA,0.2127,0.0938,0.3364,15,15,2
+test,BM25,Hybrid,0.1033,0.0307,0.1891,9,22,1

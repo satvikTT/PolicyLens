@@ -1,0 +1,35 @@
+{"question": "Is NIST CSF 2.0 suitable for small organizations?", "relevant": [{"doc": "nist_csf", "page": 5}, {"doc": "nist_csf", "page": 2}, {"doc": "nist_csf", "page": 7}]}
+{"question":"Why does the cybersecurity framework avoid a one-size-fits-all approach?","relevant":[{"doc":"nist_csf","page":5}]}
+{"question": "Which non-cybersecurity risks should be considered alongside enterprise cybersecurity risks?", "relevant": [{"doc": "nist_csf", "page": 5}, {"doc": "nist_csf", "page": 19}, {"doc": "nist_csf", "page": 18}]}
+{"question":"Who is the intended audience for the cybersecurity outcomes described by CSF?","relevant":[{"doc":"nist_csf","page":5},{"doc":"nist_csf","page":2},{"doc":"nist_csf","page":6}]}
+{"question":"Does NIST CSF prescribe one mandatory way to achieve cybersecurity outcomes?","relevant":[{"doc":"nist_csf","page":2},{"doc":"nist_csf","page":5},{"doc":"nist_csf","page":8}]}
+{"question": "What is the difference between an event and an incident?", "relevant": [{"doc": "nist_incident_response", "page": 10}, {"doc": "nist_incident_response", "page": 47}]}
+{"question": "Which parts of the framework cover getting ready for incidents rather than handling them while they happen?", "relevant": [{"doc": "nist_incident_response", "page": 9}, {"doc": "nist_incident_response", "page": 13}]}
+{"question": "Why is incident response no longer treated as a separate circular process run by one specialist team?", "relevant": [{"doc": "nist_incident_response", "page": 12}, {"doc": "nist_incident_response", "page": 9}]}
+{"question": "How long did recovering from an incident usually take in the past compared with today?", "relevant": [{"doc": "nist_incident_response", "page": 12}]}
+{"question": "Who besides the technical team should take part when an incident is handled?", "relevant": [{"doc": "nist_incident_response", "page": 14}, {"doc": "nist_incident_response", "page": 15}, {"doc": "nist_incident_response", "page": 16}]}
+{"question": "What can an outsourced security provider notice that an individual company might miss?", "relevant": [{"doc": "nist_incident_response", "page": 16}]}
+{"question": "Which earlier NIST guide does this publication replace?", "relevant": [{"doc": "nist_incident_response", "page": 11}, {"doc": "nist_incident_response", "page": 3}]}
+{"question": "What should be written into an organization's incident response policy?", "relevant": [{"doc": "nist_incident_response", "page": 16}, {"doc": "nist_incident_response", "page": 17}]}
+{"question": "What is a playbook and why would an organization create one?", "relevant": [{"doc": "nist_incident_response", "page": 17}]}
+{"question": "How do the old phases such as Preparation and Post-Incident Activity map onto the newer framework?", "relevant": [{"doc": "nist_incident_response", "page": 14}]}
+{"question": "What is a Target Profile and how does it differ from a Current Profile?", "relevant": [{"doc": "nist_csf", "page": 11}]}
+{"question": "What are the steps an organization can follow to create and use an organizational profile?", "relevant": [{"doc": "nist_csf", "page": 11}, {"doc": "nist_csf", "page": 12}]}
+{"question": "Which Function sits in the centre of the wheel and why?", "relevant": [{"doc": "nist_csf", "page": 9}]}
+{"question": "Which Function deals with restoring assets and operations after an incident?", "relevant": [{"doc": "nist_csf", "page": 9}]}
+{"question": "Are the six Core Functions meant to be performed one after another?", "relevant": [{"doc": "nist_csf", "page": 10}, {"doc": "nist_csf", "page": 8}]}
+{"question": "Do the outcomes in the Core work as a to-do checklist?", "relevant": [{"doc": "nist_csf", "page": 8}]}
+{"question": "Can the framework be applied to cloud and AI systems, or only to traditional IT?", "relevant": [{"doc": "nist_csf", "page": 10}]}
+{"question": "What are Informative References?", "relevant": [{"doc": "nist_csf", "page": 14}]}
+{"question": "Why do the Tiers exist and when should a company move to a higher one?", "relevant": [{"doc": "nist_csf", "page": 13}]}
+{"question": "What is a Community Profile and who writes it?", "relevant": [{"doc": "nist_csf", "page": 11}, {"doc": "nist_incident_response", "page": 18}]}
+{"question": "How are priorities labeled in the incident response profile?", "relevant": [{"doc": "nist_incident_response", "page": 18}]}
+{"question": "What do the letters R, C and N mean in the recommendations column?", "relevant": [{"doc": "nist_incident_response", "page": 18}]}
+{"question": "Which sections of the profile cover preparation and which cover responding?", "relevant": [{"doc": "nist_incident_response", "page": 18}, {"doc": "nist_incident_response", "page": 19}]}
+{"question": "Why should incident decisions consider risks beyond cybersecurity such as privacy or safety?", "relevant": [{"doc": "nist_incident_response", "page": 20}, {"doc": "nist_csf", "page": 18}, {"doc": "nist_csf", "page": 19}]}
+{"question": "Should third parties be named when documenting who does what during an incident?", "relevant": [{"doc": "nist_incident_response", "page": 21}, {"doc": "nist_incident_response", "page": 16}]}
+{"question": "What must a cybersecurity policy say about incidents?", "relevant": [{"doc": "nist_incident_response", "page": 21}]}
+{"question": "How should past incidents influence the organization's overall risk strategy?", "relevant": [{"doc": "nist_incident_response", "page": 22}]}
+{"question": "What should supplier contracts say about sharing incident information?", "relevant": [{"doc": "nist_incident_response", "page": 23}]}
+{"question": "Why keep automatically updated inventories of software and services?", "relevant": [{"doc": "nist_incident_response", "page": 24}]}
+{"question": "What is cyber threat intelligence and how does it help when responding to incidents?", "relevant": [{"doc": "nist_incident_response", "page": 25}]}

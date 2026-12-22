@@ -1,0 +1,1 @@
+Internal procedure for support teams. For the fictional Moonstone shift handover, send the case summary to the operations lead before closing the incident record. Record decisions in the service desk and verify the handover checklist. Use the synthetic contact shift@example.invalid or +91 98765 43210 for this training exercise.

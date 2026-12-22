@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PolicyLens · Evidence search</title>
+    <link rel="icon" href="/static/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="#search" class="brand"
+          ><img
+            src="/static/logo.svg"
+            alt=""
+            width="34"
+            height="34"
+          />PolicyLens</a
+        >
+        <nav id="nav" aria-label="Workspace"></nav>
+        <div class="account">
+          <i></i>Local<span class="divide"></span><span id="role"></span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="root" aria-live="polite">
+      <p>Opening local index…</p>
+    </main>
+    <aside class="wrap end">
+      <span id="indexInfo"></span
+      ><span
+        >Source text only &nbsp;·&nbsp; Verify against the cited edition</span
+      >
+    </aside>
+    <div id="notice" role="status"></div>
+    <dialog id="reader" aria-label="Source page"></dialog>
+  </body>
+</html>

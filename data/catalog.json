@@ -1,0 +1,63 @@
+{
+  "nist_csf": {
+    "label": "NIST CSF 2.0",
+    "title": "The NIST Cybersecurity Framework 2.0",
+    "year": "2024",
+    "source": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+    "sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+    "role": "public"
+  },
+  "nist_incident_response": {
+    "label": "NIST SP 800-61r3",
+    "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+    "year": "2025",
+    "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+    "sha256": "e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d",
+    "role": "public"
+  },
+  "nist_authentication": {
+    "label": "NIST SP 800-63B-4",
+    "title": "Digital Identity Guidelines: Authentication and Authenticator Management",
+    "year": "2025",
+    "source": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf",
+    "sha256": "d9ab89576b5ae2cfb3ba37781110788dea27a85a5079496dbfc1a79834670afd",
+    "role": "public"
+  },
+  "dpdp_act": {
+    "label": "DPDP Act",
+    "title": "Digital Personal Data Protection Act, 2023",
+    "year": "2023",
+    "source": "https://indiacode.gov.in/server/api/core/bitstreams/52f9ecbb-b927-4ba6-ae6f-ca2fac50d4df/content",
+    "sha256": "dda561b9fd6420e1b99157b60f92bb0470a6154c6d559bbee3482ac255ac2c24",
+    "role": "public"
+  },
+  "cert_in_directions": {
+    "label": "CERT-In Directions",
+    "title": "Cyber incident reporting and information security practices",
+    "year": "2022",
+    "source": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+    "sha256": "202c2f3953d792dcfb3ecb3634fc82ab75437ee596de89b8d59a211e8e42431f",
+    "role": "public"
+  },
+  "operations": {
+    "label": "Shift handover",
+    "title": "Synthetic example / Shift handover",
+    "year": "Demo",
+    "role": "internal",
+    "sha256": "973d44f198029b0525791c32feb631f697a5325cc8ef6b9c5a3508fc8093656d"
+  },
+  "restricted": {
+    "label": "Continuity drill",
+    "title": "Synthetic example / Continuity drill",
+    "year": "Demo",
+    "role": "restricted",
+    "sha256": "52c5133b12e7673e531d1cb4110549ff04749720707d4af477d8b29cf8edaaf3"
+  },
+  "quarantine": {
+    "label": "Untrusted attachment",
+    "title": "Synthetic example / Untrusted attachment",
+    "year": "Demo",
+    "role": "internal",
+    "sha256": "41d12a198c36dd4f795531b6efe5a4fe3a3c53d5276464b230ed1d55bac1fb9d"
+  }
+}
